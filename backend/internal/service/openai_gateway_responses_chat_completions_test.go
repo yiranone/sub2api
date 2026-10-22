@@ -116,7 +116,7 @@ func TestForwardResponsesAsRawChatCompletions_AppliesModelMappingForMiniMax(t *t
 		},
 	}
 
-	result, err := svc.forwardResponsesViaRawChatCompletions(context.Background(), c, account, body)
+	result, err := svc.forwardResponsesViaRawChatCompletions(context.Background(), c, account, body, time.Now())
 	require.NoError(t, err)
 	require.NotNil(t, result)
 	require.Equal(t, "gpt-5.5", result.Model)
@@ -168,7 +168,7 @@ func TestForwardResponsesAsRawChatCompletions_StreamReturnsResponsesEvents(t *te
 		},
 	}
 
-	result, err := svc.forwardResponsesViaRawChatCompletions(context.Background(), c, account, body)
+	result, err := svc.forwardResponsesViaRawChatCompletions(context.Background(), c, account, body, time.Now())
 	require.NoError(t, err)
 	require.NotNil(t, result)
 	require.True(t, result.Stream)
