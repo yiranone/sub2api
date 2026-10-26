@@ -2274,6 +2274,7 @@ func TestOpenAIGatewayServiceForwardImages_APIKeyMiniMaxMappedModel(t *testing.T
 	require.NotNil(t, result)
 	require.Equal(t, "gpt-image-1", result.Model)
 	require.Equal(t, "image-01", result.UpstreamModel)
+	require.True(t, result.ImageEndpoint)
 	require.Equal(t, 1, result.ImageCount)
 	require.Equal(t, "https://api.minimaxi.com/v1/image_generation", upstream.lastReq.URL.String())
 	require.Equal(t, "image-01", gjson.GetBytes(upstream.lastBody, "model").String())
@@ -2323,5 +2324,6 @@ func TestOpenAIGatewayServiceForwardImages_APIKeyMiniMaxURLResponse(t *testing.T
 	require.NotNil(t, result)
 	require.Equal(t, 1, result.ImageCount)
 	require.Equal(t, "https://cdn.example.com/generated.png", gjson.GetBytes(rec.Body.Bytes(), "data.0.url").String())
+	require.True(t, result.ImageEndpoint)
 	require.False(t, gjson.GetBytes(rec.Body.Bytes(), "data.0.b64_json").Exists())
 }
